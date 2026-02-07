@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Isp" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Isp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+
+
+
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #0a3d62;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #1e3799;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            padding: 20px;
+        }
+        .plans {
+            display: flex;
+            justify-content: space-around;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            width: 30%;
+            border-radius: 5px;
+            box-shadow: 0 0 5px gray;
+            text-align: center;
+        }
+        footer {
+            background-color: #0a3d62;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+    </style>
+
+
+
+  </head>
+
+  <body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/plans">Plans</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/customer">Customer</a>
+        <a href="/new_customer">New_Customer</a>
+
+    </nav>
+
+    <header>
+        <h1>FastNet Internet Service Provider</h1>
+        <p>High Speed • Reliable • Affordable</p>
+    </header>
+
+
+
+
+
+    <%= yield %>
+
+
+
+
+<footer>
+    <p>© 2026 FastNet ISP | All Rights Reserved</p>
+</footer>
+
+  </body>
+</html>

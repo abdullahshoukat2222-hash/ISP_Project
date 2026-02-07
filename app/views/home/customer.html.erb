@@ -1,0 +1,29 @@
+<section>
+  <h2>Our Valued Customers</h2>
+
+  <table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #e0e0e0; text-align: center;">
+      <th>ID</th>
+      <th>Name</th>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Contact</th>
+      <th>Address</th>
+      <th>Plan</th>
+      <th>City</th>
+    </tr>
+
+    <% @customers.each_with_index do |c, index| %>
+      <tr style="text-align: center; <%= 'background-color: #f9f9f9;' if index.odd? %>">
+        <td><%= c[:id] %></td>
+        <td><%= c[:name] %></td>
+        <td><%= c[:username] %></td>
+        <td><%= c[:email] %></td>
+        <td><%= c[:contact] %></td>
+        <td><%= c[:address] %></td>
+        <td><%= c[:plan] %></td>
+        <td><%= c[:city] %></td>
+      </tr>
+    <% end %>
+  </table>
+</section>
