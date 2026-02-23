@@ -1,0 +1,26 @@
+<h1>Edit Customer</h1>
+
+
+
+<form action="/customers/<%=@customer.id%>/" method="put">  
+  
+  
+    Name:<br>
+    <input type="text" name="abd" value="<%= @customer.name %>"><br><br>
+  UserName :<br>
+  <input type="text" name="username" value="<%= @customer.username %>"><br><br>
+  Password:<br>
+  <input type="string" name="isp_password" value=""><br><br>
+    Email:<br>
+    <input type="email" name="email" value="<%= @customer.email %>"><br><br>
+    City:<br>
+    <input type="text" name="City" value="<%= @customer.city %>"><br><br>
+    Address:<br>
+    <input type="text" name="Address" value="<%= @customer.address %>"><br><br>
+    Contact:<br>
+    <input type="int" name="Contact" value=""><br><br>
+    Status:<br>
+    <input type="text" name="Status"><br><br>
+    <input type="submit" name="submit">
+
+</form>

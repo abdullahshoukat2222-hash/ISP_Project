@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -7,10 +8,15 @@ Rails.application.routes.draw do
   get "contact", to: "home#contact"
    get "about", to: "home#about" 
    get "plans", to: "home#plans"
-   get "customer", to: "home#customer"
+   
+  get  "customers",      to: "customers#index",  as: :customers
+  get  "customers/new",  to: "customers#new",    as: :new_customer
+  post "customers",      to: "customers#create"
 
-  get "new_customer", to: "home#new_customer"
-post "add_customer", to: "home#add_customer"
+ post '/add_customer', to: 'customers#create', as: 'add_customer'
+ get '/customers/:id/edit_info', to: 'customers#edit', as: 'edit_customer'
+ put '/customers/:id', to: 'customers#update', as: 'update_customer'
+ get '/customers/:id', to: 'customers#delete', as: 'delete_customer'
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

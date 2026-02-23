@@ -1,0 +1,36 @@
+<section>
+  <h2>Our Valued Customers</h2>
+
+  <table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #e0e0e0; text-align: center;">
+      <th>Edit</th>
+      <th>Delete</th>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Username</th>
+      <th>Email</th>
+     
+      <th>Address</th>
+     
+      <th>City</th>
+    </tr>
+
+    <% @customers.each do |cus| %>
+      <tr >
+        <td> <%= link_to "Edit", edit_customer_path(cus)%></td>
+          <td>
+  <%= link_to "Delete", delete_customer_path(cus), method: :delete, data: { confirm: "Are you sure?" } %>
+</td>
+        <td><%= cus.id%></td>
+        <td><%= cus.name%></td>
+        <td><%= cus.username%></td>
+        <td><%= cus.email%></td>
+        <td><%= cus.address%></td>
+        <td><%= cus.city%></td>
+
+      
+      </tr>
+
+    <% end %>
+  </table>
+</section>
